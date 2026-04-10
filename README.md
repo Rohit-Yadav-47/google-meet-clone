@@ -2,6 +2,8 @@
 
 A minimal, self-hosted video meeting app. No accounts, no downloads, no tracking. Just open a link and talk.
 
+**Live Demo:** https://google-meet-clone-hird.onrender.com
+
 Built with WebRTC for peer-to-peer video/audio and Socket.IO for signaling. Runs on a single Node.js server.
 
 ## Quick start
