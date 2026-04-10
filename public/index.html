@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet — Video calls for teams</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════ HEADER ════ -->
+  <header class="header" id="siteHeader">
+    <div class="header__left">
+      <span class="material-icons-round header__logo-icon">videocam</span>
+      <span class="header__logo-text">meet</span>
+      <span class="header__time" id="headerTime"></span>
+    </div>
+    <div class="header__right">
+      <button class="header__cta" id="btnHeaderStart">New meeting</button>
+    </div>
+  </header>
+
+  <!-- ════ HERO ════ -->
+  <section class="hero">
+    <div class="hero__pill hero-animate delay-1">
+      <span class="material-icons-round">auto_awesome</span>
+      Now with AI noise cancellation
+    </div>
+    <h1 class="hero__heading hero-animate delay-2">
+      Where teams connect<br>
+      <span class="hero__heading-accent">face to face.</span>
+    </h1>
+    <p class="hero__subtitle hero-animate delay-3">
+      Secure, high-quality video meetings for everyone. Start or join a meeting in seconds with nothing to download.
+    </p>
+    <div class="hero__buttons hero-animate delay-4">
+      <button class="btn-accent" id="btnNewMeeting">
+        <span class="material-icons-round">video_call</span>
+        Start meeting
+      </button>
+      <button class="btn-outline" id="btnJoinMeeting">
+        <span class="material-icons-round">keyboard</span>
+        Enter code
+      </button>
+    </div>
+
+    <!-- Meeting UI Mockup -->
+    <div class="mockup hero-animate delay-5">
+      <div class="mockup__titlebar">
+        <div class="mockup__dots">
+          <div class="mockup__dot mockup__dot--red"></div>
+          <div class="mockup__dot mockup__dot--yellow"></div>
+          <div class="mockup__dot mockup__dot--green"></div>
+        </div>
+        <span class="mockup__title">Meeting &mdash; abc-def-ghi</span>
+      </div>
+      <div class="mockup__grid">
+        <div class="mockup__tile">
+          <div class="mockup__avatar mockup__avatar--blue">S</div>
+          <span class="mockup__name">Sarah Chen</span>
+        </div>
+        <div class="mockup__tile">
+          <div class="mockup__avatar mockup__avatar--coral">J</div>
+          <span class="mockup__name">James Miller</span>
+        </div>
+        <div class="mockup__tile">
+          <div class="mockup__avatar mockup__avatar--green">A</div>
+          <span class="mockup__name">Alex Rivera</span>
+        </div>
+        <div class="mockup__tile">
+          <div class="mockup__avatar mockup__avatar--amber">M</div>
+          <span class="mockup__name">Maya Patel</span>
+        </div>
+      </div>
+      <div class="mockup__controls">
+        <div class="mockup__ctrl-btn"><span class="material-icons-round">mic</span></div>
+        <div class="mockup__ctrl-btn"><span class="material-icons-round">videocam</span></div>
+        <div class="mockup__ctrl-btn"><span class="material-icons-round">screen_share</span></div>
+        <div class="mockup__ctrl-btn"><span class="material-icons-round">chat</span></div>
+        <div class="mockup__ctrl-end">
+          <span class="material-icons-round">call_end</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ FEATURES ════ -->
+  <section class="features">
+
+    <!-- Feature 1: Video Quality -->
+    <div class="feature-row">
+      <div class="feature-text reveal-left">
+        <p class="feature-label">Video</p>
+        <h2 class="feature-heading">Crystal clear video</h2>
+        <p class="feature-desc">
+          Adaptive HD quality that adjusts in real time. Smart bandwidth optimization keeps every face sharp, even on slower connections.
+        </p>
+      </div>
+      <div class="feature-visual reveal-right">
+        <div class="fv-card fv-video">
+          <div class="fv-video__tile">
+            <div class="fv-video__avatar">S</div>
+            <div class="fv-video__hd">HD</div>
+            <div class="fv-video__speaker">
+              <span class="material-icons-round">graphic_eq</span>
+              Sarah Chen
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2: Screen Share -->
+    <div class="feature-row feature-row--reverse">
+      <div class="feature-text reveal-right">
+        <p class="feature-label">Collaboration</p>
+        <h2 class="feature-heading">Share your screen instantly</h2>
+        <p class="feature-desc">
+          Present your work with one click. Share your entire screen, a single window, or a specific tab with crystal clarity.
+        </p>
+      </div>
+      <div class="feature-visual reveal-left">
+        <div class="fv-card fv-screen">
+          <div class="fv-screen__window">
+            <div class="fv-screen__bar">
+              <div class="fv-screen__dot fv-screen__dot--r"></div>
+              <div class="fv-screen__dot fv-screen__dot--y"></div>
+              <div class="fv-screen__dot fv-screen__dot--g"></div>
+            </div>
+            <div class="fv-screen__code">
+              <div class="fv-screen__line fv-screen__line--medium"></div>
+              <div class="fv-screen__line fv-screen__line--long"></div>
+              <div class="fv-screen__line fv-screen__line--short"></div>
+              <div class="fv-screen__line fv-screen__line--accent"></div>
+              <div class="fv-screen__line fv-screen__line--long"></div>
+              <div class="fv-screen__line fv-screen__line--medium"></div>
+              <div class="fv-screen__line fv-screen__line--short"></div>
+            </div>
+            <div class="fv-screen__pip">
+              <div class="fv-screen__pip-avatar">J</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3: Chat -->
+    <div class="feature-row">
+      <div class="feature-text reveal-left">
+        <p class="feature-label">Messaging</p>
+        <h2 class="feature-heading">Chat while you talk</h2>
+        <p class="feature-desc">
+          Share links, notes, and reactions in the meeting chat. Everything stays accessible so nothing gets lost mid-conversation.
+        </p>
+      </div>
+      <div class="feature-visual reveal-right">
+        <div class="fv-card fv-chat">
+          <div class="fv-chat__header">
+            <span class="material-icons-round">chat</span>
+            In-call messages
+          </div>
+          <div class="fv-chat__messages">
+            <div class="fv-chat__msg">
+              <div class="fv-chat__msg-avatar fv-chat__msg-avatar--blue">S</div>
+              <div class="fv-chat__msg-body">
+                <p class="fv-chat__msg-name">Sarah Chen</p>
+                <p class="fv-chat__msg-text">Here is the design link for review</p>
+              </div>
+            </div>
+            <div class="fv-chat__msg">
+              <div class="fv-chat__msg-avatar fv-chat__msg-avatar--coral">J</div>
+              <div class="fv-chat__msg-body">
+                <p class="fv-chat__msg-name">James Miller</p>
+                <p class="fv-chat__msg-text">Looks great, the new layout is much cleaner</p>
+              </div>
+            </div>
+            <div class="fv-chat__msg">
+              <div class="fv-chat__msg-avatar fv-chat__msg-avatar--green">A</div>
+              <div class="fv-chat__msg-body">
+                <p class="fv-chat__msg-name">Alex Rivera</p>
+                <p class="fv-chat__msg-text">I will push the updated build shortly</p>
+              </div>
+            </div>
+          </div>
+          <div class="fv-chat__input-bar">
+            <input class="fv-chat__input" placeholder="Send a message..." disabled />
+            <div class="fv-chat__send">
+              <span class="material-icons-round">send</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ STATS ════ -->
+  <section class="stats">
+    <div class="stats__grid reveal">
+      <div class="stat">
+        <div class="stat__number" data-target="10" data-suffix="M+">0</div>
+        <div class="stat__label">Meetings hosted</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number" data-target="150" data-suffix="+">0</div>
+        <div class="stat__label">Countries reached</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number" data-target="99.9" data-suffix="%" data-decimal="true">0</div>
+        <div class="stat__label">Platform uptime</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number" data-prefix="<" data-target="100" data-suffix="ms">0</div>
+        <div class="stat__label">Average latency</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TESTIMONIAL ════ -->
+  <section class="testimonial reveal">
+    <div class="testimonial__mark">&ldquo;</div>
+    <p class="testimonial__quote">
+      We moved our entire remote team to this platform and haven't looked back. The video quality is outstanding, and the simplicity of joining a call makes all the difference.
+    </p>
+    <p class="testimonial__author">
+      <strong>Lena Kowalski</strong> &mdash; Head of Engineering, Nimbus Labs
+    </p>
+  </section>
+
+  <!-- ════ CTA ════ -->
+  <section class="cta reveal">
+    <h2 class="cta__heading">Start meeting now</h2>
+    <p class="cta__subtitle">
+      No accounts, no downloads, no friction. Just click and connect with your team in seconds.
+    </p>
+    <button class="cta__btn" id="btnCtaStart">
+      <span class="material-icons-round">video_call</span>
+      Start a free meeting
+    </button>
+    <p class="cta__note">No download required</p>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-icon">
+          <span class="material-icons-round">videocam</span>
+          <span>meet</span>
+        </div>
+        <p class="footer__brand-desc">
+          Secure, high-quality video meetings for teams of all sizes. Connect from anywhere, on any device.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Product</h4>
+        <ul class="footer__links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Enterprise</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Resources</h4>
+        <ul class="footer__links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Developers</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Company</h4>
+        <ul class="footer__links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; 2026 Meet. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ════ NAME MODAL ════ -->
+  <div class="modal-overlay" id="nameModal">
+    <div class="modal">
+      <h3 class="modal__title">Enter your name</h3>
+      <p class="modal__subtitle">This will be visible to other participants.</p>
+      <input
+        type="text"
+        class="modal__input"
+        id="modalNameInput"
+        placeholder="Your name"
+        maxlength="40"
+        autocomplete="off"
+      />
+      <div class="modal__actions">
+        <button class="modal__btn-cancel" id="modalNameCancel">Cancel</button>
+        <button class="modal__btn-confirm" id="modalNameConfirm">Enter meeting</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ CODE MODAL ════ -->
+  <div class="modal-overlay" id="codeModal">
+    <div class="modal">
+      <h3 class="modal__title">Join a meeting</h3>
+      <p class="modal__subtitle">Enter the meeting code shared with you.</p>
+      <input
+        type="text"
+        class="modal__code-input"
+        id="modalCodeInput"
+        placeholder="abc-defg-hij"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div class="modal__error" id="modalCodeError"></div>
+      <div class="modal__actions">
+        <button class="modal__btn-cancel" id="modalCodeCancel">Cancel</button>
+        <button class="modal__btn-confirm" id="modalCodeConfirm">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE SCRIPT ════ -->
+  <script>
+  (() => {
+    /* ── Element refs ── */
+    const header        = document.getElementById('siteHeader');
+    const headerTime    = document.getElementById('headerTime');
+    const btnNewMeeting = document.getElementById('btnNewMeeting');
+    const btnJoinMeeting= document.getElementById('btnJoinMeeting');
+    const btnHeaderStart= document.getElementById('btnHeaderStart');
+    const btnCtaStart   = document.getElementById('btnCtaStart');
+
+    const nameModal        = document.getElementById('nameModal');
+    const modalNameInput   = document.getElementById('modalNameInput');
+    const modalNameCancel  = document.getElementById('modalNameCancel');
+    const modalNameConfirm = document.getElementById('modalNameConfirm');
+
+    const codeModal        = document.getElementById('codeModal');
+    const modalCodeInput   = document.getElementById('modalCodeInput');
+    const modalCodeCancel  = document.getElementById('modalCodeCancel');
+    const modalCodeConfirm = document.getElementById('modalCodeConfirm');
+    const modalCodeError   = document.getElementById('modalCodeError');
+
+    /* ── Pending action after name entry ── */
+    let pendingAction = null; // 'create' | 'join'
+    let pendingCode   = '';
+
+    /* ── Clock ── */
+    function tick() {
+      const d = new Date();
+      headerTime.textContent =
+        d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+        '  ' +
+        d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    tick();
+    setInterval(tick, 30000);
+
+    /* ── Header scroll detection ── */
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          header.classList.toggle('scrolled', window.scrollY > 20);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    /* ── Hero animation trigger ── */
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.hero-animate').forEach(el => {
+        el.classList.add('animate-in');
+      });
+    });
+
+    /* ── Scroll reveal with IntersectionObserver ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* ── Stats counter animation ── */
+    let statsCounted = false;
+    const statsSection = document.querySelector('.stats');
+
+    function animateCounters() {
+      if (statsCounted) return;
+      statsCounted = true;
+
+      document.querySelectorAll('.stat__number').forEach(el => {
+        const target   = parseFloat(el.dataset.target);
+        const suffix   = el.dataset.suffix || '';
+        const prefix   = el.dataset.prefix || '';
+        const isDecimal= el.dataset.decimal === 'true';
+        const duration = 2000;
+        const start    = performance.now();
+
+        function update(now) {
+          const elapsed  = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased    = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+          const current  = eased * target;
+
+          if (isDecimal) {
+            el.textContent = prefix + current.toFixed(1) + suffix;
+          } else {
+            el.textContent = prefix + Math.floor(current) + suffix;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = prefix + (isDecimal ? target.toFixed(1) : target) + suffix;
+          }
+        }
+
+        requestAnimationFrame(update);
+      });
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    if (statsSection) statsObserver.observe(statsSection);
+
+    /* ── Modal helpers ── */
+    function showNameModal(action, code) {
+      pendingAction = action;
+      pendingCode   = code || '';
+      const saved   = localStorage.getItem('meetup-name');
+      modalNameInput.value = saved || '';
+      nameModal.classList.add('active');
+      setTimeout(() => modalNameInput.focus(), 100);
+    }
+
+    function hideNameModal() {
+      nameModal.classList.remove('active');
+      pendingAction = null;
+      pendingCode   = '';
+    }
+
+    function showCodeModal() {
+      modalCodeInput.value = '';
+      modalCodeError.textContent = '';
+      codeModal.classList.add('active');
+      setTimeout(() => modalCodeInput.focus(), 100);
+    }
+
+    function hideCodeModal() {
+      codeModal.classList.remove('active');
+    }
+
+    /* ── Name confirm -> proceed ── */
+    function confirmName() {
+      const name = modalNameInput.value.trim() || 'Guest';
+      localStorage.setItem('meetup-name', name);
+
+      const action = pendingAction;
+      const code   = pendingCode;
+      hideNameModal();
+
+      if (action === 'create') {
+        createRoom();
+      } else if (action === 'join') {
+        joinRoom(code);
+      }
+    }
+
+    /* ── API: create room ── */
+    async function createRoom() {
+      try {
+        const res = await fetch('/api/rooms', { method: 'POST' });
+        const data = await res.json();
+        window.location.href = '/meeting/' + data.roomId;
+      } catch {
+        showToast('Failed to create meeting');
+      }
+    }
+
+    /* ── API: join room ── */
+    async function joinRoom(code) {
+      try {
+        const res = await fetch('/api/rooms/' + encodeURIComponent(code));
+        if (!res.ok) {
+          showToast('Meeting not found');
+          return;
+        }
+        window.location.href = '/meeting/' + code;
+      } catch {
+        showToast('Could not reach server');
+      }
+    }
+
+    /* ── "Start meeting" buttons ── */
+    function handleStartMeeting() {
+      showNameModal('create');
+    }
+
+    btnNewMeeting.addEventListener('click', handleStartMeeting);
+    btnHeaderStart.addEventListener('click', handleStartMeeting);
+    btnCtaStart.addEventListener('click', handleStartMeeting);
+
+    /* ── "Enter code" button ── */
+    btnJoinMeeting.addEventListener('click', () => {
+      showCodeModal();
+    });
+
+    /* ── Name modal events ── */
+    modalNameCancel.addEventListener('click', hideNameModal);
+    modalNameConfirm.addEventListener('click', confirmName);
+    modalNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmName();
+      if (e.key === 'Escape') hideNameModal();
+    });
+    nameModal.addEventListener('click', (e) => {
+      if (e.target === nameModal) hideNameModal();
+    });
+
+    /* ── Code modal events ── */
+    modalCodeCancel.addEventListener('click', hideCodeModal);
+
+    modalCodeConfirm.addEventListener('click', async () => {
+      const code = modalCodeInput.value.trim();
+      if (!code) {
+        modalCodeError.textContent = 'Please enter a meeting code.';
+        return;
+      }
+      modalCodeError.textContent = '';
+      modalCodeConfirm.textContent = 'Checking...';
+
+      try {
+        const res = await fetch('/api/rooms/' + encodeURIComponent(code));
+        if (!res.ok) {
+          modalCodeError.textContent = 'Meeting not found. Check the code and try again.';
+          modalCodeConfirm.textContent = 'Join';
+          return;
+        }
+        hideCodeModal();
+        showNameModal('join', code);
+      } catch {
+        modalCodeError.textContent = 'Could not reach server.';
+      }
+      modalCodeConfirm.textContent = 'Join';
+    });
+
+    modalCodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') modalCodeConfirm.click();
+      if (e.key === 'Escape') hideCodeModal();
+    });
+
+    codeModal.addEventListener('click', (e) => {
+      if (e.target === codeModal) hideCodeModal();
+    });
+
+    /* ── Toast ── */
+    function showToast(msg) {
+      document.querySelector('.toast')?.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+  })();
+  </script>
+
+</body>
+</html>

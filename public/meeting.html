@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting</title>
+  <link rel="stylesheet" href="/css/meeting.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+</head>
+<body>
+  <!-- Video grid -->
+  <div class="stage" id="videoArea">
+    <div class="grid" id="videoGrid">
+      <div class="tile tile--local" id="localTile" data-peer-id="local">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div class="tile__off" id="localVideoOff" hidden>
+          <div class="tile__avatar" id="localAvatar">Y</div>
+        </div>
+        <span class="tile__name" id="localName">You</span>
+        <span class="tile__mic" id="localMicIcon" hidden>
+          <span class="material-icons-round">mic_off</span>
+        </span>
+        <div class="tile__reaction" hidden></div>
+      </div>
+    </div>
+
+    <!-- Screen share -->
+    <div class="screenshare" id="screenShareView" hidden>
+      <video id="screenShareVideo" autoplay playsinline></video>
+      <div class="screenshare__tag">
+        <span class="material-icons-round">present_to_all</span>
+        <span id="screenShareName">You</span> is presenting
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom controls bar -->
+  <div class="controls">
+    <div class="controls__left">
+      <span class="controls__time" id="controlsClock"></span>
+      <span class="controls__sep"></span>
+      <span class="controls__code" id="roomIdDisplay"></span>
+    </div>
+
+    <div class="controls__center">
+      <button class="ctrl" id="btnMic" title="Mic (m)">
+        <span class="material-icons-round">mic</span>
+      </button>
+      <button class="ctrl" id="btnCamera" title="Camera (v)">
+        <span class="material-icons-round">videocam</span>
+      </button>
+      <button class="ctrl" id="btnScreenShare" title="Present (s)">
+        <span class="material-icons-round">present_to_all</span>
+      </button>
+      <button class="ctrl" id="btnReaction" title="React">
+        <span class="ctrl__emoji">😊</span>
+      </button>
+      <div class="controls__gap"></div>
+      <button class="ctrl ctrl--end" id="btnLeave" title="Leave">
+        <span class="material-icons-round">call_end</span>
+      </button>
+    </div>
+
+    <div class="controls__right">
+      <button class="ctrl ctrl--sm" id="btnToggleChat" title="Chat (c)">
+        <span class="material-icons-round">chat_bubble_outline</span>
+        <span class="ctrl__badge" id="chatBadge" hidden>0</span>
+      </button>
+      <button class="ctrl ctrl--sm" id="btnToggleParticipants" title="People (p)">
+        <span class="material-icons-round">group</span>
+        <span class="ctrl__count" id="pCount">1</span>
+      </button>
+      <button class="ctrl ctrl--sm" id="btnCopyLink" title="Copy link">
+        <span class="material-icons-round">link</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="sidebar__panel" id="panelParticipants" hidden>
+      <div class="sidebar__head">
+        <h3>People</h3>
+        <button class="sidebar__x" id="btnCloseParticipants"><span class="material-icons-round">close</span></button>
+      </div>
+      <div class="sidebar__body"><ul class="plist" id="participantList"></ul></div>
+    </div>
+    <div class="sidebar__panel" id="panelChat" hidden>
+      <div class="sidebar__head">
+        <h3>Chat</h3>
+        <button class="sidebar__x" id="btnCloseChat"><span class="material-icons-round">close</span></button>
+      </div>
+      <div class="sidebar__body" id="chatMessages"></div>
+      <div class="sidebar__foot">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." maxlength="500" autocomplete="off" />
+        <button class="chat-send" id="btnSendChat"><span class="material-icons-round">send</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Reaction picker -->
+  <div class="rpicker" id="reactionPicker" hidden>
+    <button class="rpicker__item" data-emoji="👍">👍</button>
+    <button class="rpicker__item" data-emoji="👏">👏</button>
+    <button class="rpicker__item" data-emoji="😂">😂</button>
+    <button class="rpicker__item" data-emoji="❤️">❤️</button>
+    <button class="rpicker__item" data-emoji="🎉">🎉</button>
+    <button class="rpicker__item" data-emoji="🤔">🤔</button>
+    <button class="rpicker__item" data-emoji="✋">✋</button>
+  </div>
+
+  <div class="toast-box" id="toastContainer"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/meeting.js"></script>
+</body>
+</html>
