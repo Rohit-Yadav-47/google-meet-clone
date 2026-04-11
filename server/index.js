@@ -20,9 +20,18 @@ app.use(express.json());
 
 // ── API Routes ──
 
+// Room ID format: xxx-xxxx-xxx (hex segments)
+const ROOM_ID_RE = /^[a-f0-9]{3}-[a-f0-9]{4}-[a-f0-9]{3}$/;
+
 // Check if a room exists (used before joining)
 app.get("/api/rooms/:roomId", (req, res) => {
-  const room = getRoom(req.params.roomId);
+  const { roomId } = req.params;
+
+  if (!ROOM_ID_RE.test(roomId)) {
+    return res.status(400).json({ error: "Invalid room ID format" });
+  }
+
+  const room = getRoom(roomId);
   if (!room) {
     return res.status(404).json({ error: "Room not found" });
   }
@@ -34,10 +43,10 @@ app.get("/api/rooms/:roomId", (req, res) => {
 });
 
 // Create a new room (REST — no socket needed, so navigation won't kill the room)
-app.post("/api/rooms", (req, res) => {
+app.post("/api/rooms", (_req, res) => {
   const room = createRoom(null, null);
   console.log(`[Room] Created ${room.id} via REST`);
-  res.json({ roomId: room.id });
+  res.status(201).json({ roomId: room.id });
 });
 
 // Health check
@@ -53,6 +62,15 @@ app.get("/meeting/:roomId", (_req, res) => {
 // Fallback to index
 app.get("*", (_req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "index.html"));
+});
+
+// ── Global error handler ──
+app.use((err, _req, res, _next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Invalid JSON in request body" });
+  }
+  console.error("[Server] Unhandled error:", err);
+  res.status(500).json({ error: "Internal server error" });
 });
 
 // ── Register Socket.IO handlers ──
