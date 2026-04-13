@@ -32,15 +32,167 @@ npm run dev
 
 ## How it works
 
-```
-Browser A ──WebRTC──> Browser B
-    \                   /
-     \                 /
-      Socket.IO Server
-      (signaling only)
+The server never touches your video or audio. It only relays the signaling messages (offers, answers, ICE candidates) that WebRTC needs to establish direct peer-to-peer connections between browsers.
+
+### Architecture Overview
+
+```mermaid
+flowchart TB
+    subgraph Clients
+        LP[Landing Page<br/>index.html]
+        MR[Meeting Room<br/>meeting.html + meeting.js]
+    end
+
+    subgraph Server["Express Server (index.js)"]
+        API[REST API<br/>POST /api/rooms<br/>GET /api/rooms/:id]
+        SIO[Socket.IO<br/>Signaling Relay]
+        RM[rooms.js<br/>In-Memory Store]
+    end
+
+    LP -->|Create/Join Room| API
+    MR -->|Join Room| SIO
+    SIO <-->|Read/Write| RM
+    API -->|Store Room| RM
 ```
 
-The server never touches your video or audio. It only relays the signaling messages (offers, answers, ICE candidates) that WebRTC needs to establish direct peer-to-peer connections between browsers.
+### Meeting Flow
+
+```mermaid
+sequenceDiagram
+    participant A as Browser A
+    participant S as Socket.IO Server
+    participant B as Browser B
+
+    A->>S: POST /api/rooms
+    S-->>A: roomId
+
+    A->>S: room:join
+    S-->>A: participant:joined
+
+    B->>S: room:join
+    S-->>B: participant:joined
+    S-->>A: participant:joined
+
+    Note over A,B: WebRTC Signaling via Socket.IO
+    A->>S: webrtc:offer
+    S->>B: webrtc:offer
+    B->>S: webrtc:answer
+    S->>A: webrtc:answer
+    A->>S: webrtc:ice-candidate
+    S->>B: webrtc:ice-candidate
+
+    Note over A,B: Direct P2P Media Flow (Server Not Involved)
+    A<- - >>B: WebRTC Video/Audio
+```
+
+### WebRTC Connection Flow
+
+```mermaid
+flowchart TD
+    A[Participant Joins Room] --> B[Create RTCPeerConnection]
+    B --> C[getUserMedia<br/>Camera + Microphone]
+    C --> D[Add Tracks to Peer Connection]
+    D --> E[createOffer]
+    E --> F[setLocalDescription]
+    F --> G[Send Offer via Socket.IO<br/>webrtc:offer]
+    G --> H[Receive Answer via Socket.IO<br/>webrtc:answer]
+    H --> I[setRemoteDescription]
+    I --> J[Exchange ICE Candidates<br/>webrtc:ice-candidate]
+    J --> K[P2P Connection ESTABLISHED<br/>Direct Media Flow]
+```
+
+### Socket.IO Event Flow
+
+```mermaid
+flowchart LR
+    subgraph Inbound["Client → Server"]
+        RJ[room:join]
+        RO[webrtc:offer<br/>webrtc:answer<br/>webrtc:ice-candidate]
+        MT[media:toggle-audio<br/>media:toggle-video]
+        SS[media:screen-share-started<br/>media:screen-share-stopped]
+        CM[chat:message]
+        RS[reaction:send]
+        RL[room:leave]
+    end
+
+    subgraph Actions["Server Actions"]
+        CR[Create/Join Room]
+        RR[Relay to Peer]
+        BR[Broadcast to Room]
+        ST[Store & Broadcast]
+        RM[Remove Participant]
+    end
+
+    subgraph Outbound["Server → Client"]
+        PJ[participant:joined<br/>participant:left]
+        OW[webrtc:offer<br/>webrtc:answer<br/>webrtc:ice-candidate]
+        PU[participant:updated]
+        CMo[chat:message]
+        RC[reaction:received]
+    end
+
+    RJ --> CR --> PJ
+    RO --> RR --> OW
+    MT --> BR --> PU
+    SS --> BR --> PU
+    CM --> ST --> CMo
+    RS --> BR --> RC
+    RL --> RM --> PJ
+```
+
+### Room Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Created: POST /api/rooms
+    Created --> Active: First participant joins
+    Active --> Active: Participant joins/leaves
+    Active --> Deleted: Last participant leaves
+    Deleted --> [*]
+
+    note right of Created
+        Room created in
+        In-Memory Map
+    end note
+
+    note right of Active
+        Tracks participants,
+        chat history,
+        host info
+    end note
+```
+
+### Component Details
+
+#### 1. Landing Page (`public/index.html`)
+
+Entry point for users. Handles:
+- **Room Creation**: Click "Start meeting" → `POST /api/rooms` → redirect to `/meeting/:roomId`
+- **Room Joining**: Enter room ID or use shared link → navigate to meeting
+- **Name Entry**: Modal prompts for display name before joining
+- **Animations**: Smooth transitions and micro-interactions
+
+#### 2. Meeting Room (`public/meeting.html` + `public/js/meeting.js`)
+
+Core video conferencing interface with:
+- **Video Grid**: Dynamic tile layout for participants
+- **Control Bar**: Mute, camera, screen share, chat, people, leave
+- **Chat Panel**: Toggleable real-time messaging
+- **Reactions**: Emoji reactions on video tiles
+
+#### 3. WebRTC Manager (in `meeting.js`)
+
+Handles all WebRTC operations including:
+- Creating peer connections per participant
+- Exchanging SDP offers/answers
+- Managing ICE candidates
+- Track replacement for screen sharing
+
+#### 4. Server Components
+
+- **`server/index.js`**: Express server with REST API and static files
+- **`server/socket.js`**: Socket.IO handlers for signaling, chat, reactions
+- **`server/rooms.js`**: In-memory room/participant storage
 
 ### Flow
 
