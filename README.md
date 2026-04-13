@@ -82,7 +82,7 @@ sequenceDiagram
     S->>B: webrtc:ice-candidate
 
     Note over A,B: Direct P2P Media Flow (Server Not Involved)
-    A<- - >>B: WebRTC Video/Audio
+    A<->B: WebRTC Video/Audio
 ```
 
 ### WebRTC Connection Flow
